@@ -94,28 +94,28 @@ export const CategoryExpenseChart: React.FC = () => {
           </div>
 
           {/* Deterministic List */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-2.5 pt-2">
             {categories.map(cat => (
               <div
                 key={cat.category}
-                className="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl flex items-center justify-between hover:border-slate-700 transition-colors"
+                className="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl flex items-center justify-between gap-3 min-w-0 hover:border-slate-700 transition-colors"
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <span
-                    className="w-3 h-3 rounded-full flex-shrink-0"
+                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                     style={{ backgroundColor: cat.color }}
                   />
-                  <div>
-                    <span className="text-xs font-semibold text-slate-200 block truncate max-w-[140px]">
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-slate-200 block truncate" title={cat.categoryName}>
                       {cat.categoryName}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-400 tabular-nums">
                       {cat.transactionCount} {cat.transactionCount === 1 ? 'transaction' : 'transactions'}
                     </span>
                   </div>
                 </div>
 
-                <div className="text-right">
+                <div className="text-right flex-shrink-0 tabular-nums">
                   <span className="text-xs font-bold font-mono text-slate-100 block">
                     {formatCurrency(cat.totalCents, currency)}
                   </span>

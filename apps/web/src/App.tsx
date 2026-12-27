@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth, AuthProvider } from './context/AuthContext';
 import { FinancialProvider } from './context/FinancialContext';
 import { AppShell, NavigationTab } from './components/layout/AppShell';
@@ -14,6 +14,12 @@ const MainApp: React.FC = () => {
   const { user, isLoading } = useAuth();
   const [currentTab, setCurrentTab] = useState<NavigationTab>('dashboard');
   const [authView, setAuthView] = useState<'signin' | 'signup'>('signin');
+
+  useEffect(() => {
+    if (!user) {
+      setCurrentTab('dashboard');
+    }
+  }, [user]);
 
   if (isLoading) {
     return (

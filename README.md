@@ -1,12 +1,12 @@
-# FinPilot · Institutional Personal Finance & Cash Flow Intelligence
+# FinPilot · Personal Finance & Cash Flow Tracker
 
-> **Production-grade, portfolio-defining commercial fintech software built with mathematical rigor, BOLA defense, and empathetic financial UX.**
+> Full-stack personal finance and budgeting web application built with TypeScript, React 18, Node.js/Express, integer-cents ledger math, and owner-scoped API access controls.
 
 [![Tests](https://img.shields.io/badge/tests-32%20passed-emerald)](./apps/api/tests)
 [![TypeScript](https://img.shields.io/badge/typescript-v5.4-blue)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/react-v18.3-cyan)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/node.js-v22%20LTS-green)](https://nodejs.org/)
-[![Security Audit](https://img.shields.io/badge/security-Appendix%20D%20Verified-success)](./docs/SECURITY_REVIEW_CHECKLIST.md)
+[![Security Audit](https://img.shields.io/badge/security-checklist-brightgreen)](./docs/SECURITY_REVIEW_CHECKLIST.md)
 [![Live on Vercel](https://img.shields.io/badge/Vercel-Live%20Production-black?style=flat&logo=vercel&logoColor=white)](https://finpilot-eight-blue.vercel.app)
 
 ---
@@ -17,7 +17,7 @@ FinPilot is deployed and running live in production on Vercel:
 
 | Resource | Direct Link | Description |
 | :--- | :--- | :--- |
-| **🚀 Production App** | **[https://finpilot-eight-blue.vercel.app](https://finpilot-eight-blue.vercel.app)** | Live commercial fintech single-page application |
+| **🚀 Production App** | **[https://finpilot-eight-blue.vercel.app](https://finpilot-eight-blue.vercel.app)** | Live personal finance single-page application |
 | **📊 Vercel Dashboard** | **[https://vercel.com/ojas-e770/finpilot](https://vercel.com/ojas-e770/finpilot)** | Vercel deployment inspector, logs & analytics |
 | **⚡ 1-Click Demo** | Click **"Launch Live Demo Workspace"** on the home screen | Instant deterministic financial workspace pre-seeded with 3-month history |
 | **🔄 Deploy Your Own** | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/24f2004729/finpilot) | Clone and deploy directly to your Vercel account |
@@ -25,7 +25,7 @@ FinPilot is deployed and running live in production on Vercel:
 ---
 
 ## 🏛️ Executive Summary & Mission
-FinPilot was engineered to raise the standard for personal finance and cash flow intelligence applications. Unlike superficial student dashboard templates, FinPilot adheres to institutional fintech engineering standards:
+FinPilot focuses on reliable financial calculations and secure multi-user data access:
 - **Zero Floating-Point Financial Drift:** All balances, ledger entries, and budget limits are stored in exact 64-bit integer cents (`amount_cents`), eliminating IEEE 754 rounding drift.
 - **BOLA / IDOR Defense:** 100% of queries enforce owner scoping (`WHERE user_id = :authUserId`) on every database read, update, and deletion operation. Zero client-supplied ownership claims are trusted.
 - **Defensive CSV Protection:** Full immunity against CSV Formula Injection (CWE-1236) by prepending a leading single-quote to any cell beginning with `=`, `+`, `-`, `@`, `\t`, or `\r`.

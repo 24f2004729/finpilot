@@ -25,7 +25,16 @@ export const CreateTransactionSchema = z.object({
   category: z.string().trim().min(1, 'Category is required.').max(50),
   occurrenceDate: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be formatted as YYYY-MM-DD.'),
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be formatted as YYYY-MM-DD.')
+    .refine((val) => {
+      const [year, month, day] = val.split('-').map(Number);
+      const date = new Date(year, month - 1, day);
+      return (
+        date.getFullYear() === year &&
+        date.getMonth() === month - 1 &&
+        date.getDate() === day
+      );
+    }, 'Invalid calendar date or out-of-range day for month.'),
   description: z.string().trim().min(1, 'Description is required.').max(255),
   notes: z.string().trim().max(1000).optional().nullable(),
 });

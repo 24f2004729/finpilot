@@ -86,4 +86,40 @@ describe('Financial Calculation Engine (Specification Chapter 08)', () => {
       expect(result.status).toBe('over_budget');
     });
   });
+
+  describe('Recurring Transaction Date Validation & Edge Cases (REQ-08-03)', () => {
+    it('validates leap year and calendar date boundaries correctly via CreateTransactionSchema', async () => {
+      const { CreateTransactionSchema } = await import('@finpilot/shared');
+
+      // Valid leap year date
+      const validLeap = CreateTransactionSchema.safeParse({
+        amountCents: 1000,
+        type: 'expense',
+        category: 'Utilities',
+        occurrenceDate: '2024-02-29',
+        description: 'Leap Year Test',
+      });
+      expect(validLeap.success).toBe(true);
+
+      // Invalid leap year date (2025 is not a leap year)
+      const invalidLeap = CreateTransactionSchema.safeParse({
+        amountCents: 1000,
+        type: 'expense',
+        category: 'Utilities',
+        occurrenceDate: '2025-02-29',
+        description: 'Invalid Leap Year Test',
+      });
+      expect(invalidLeap.success).toBe(false);
+
+      // Invalid calendar month day (e.g., April 31)
+      const invalidDay = CreateTransactionSchema.safeParse({
+        amountCents: 1000,
+        type: 'expense',
+        category: 'Utilities',
+        occurrenceDate: '2026-04-31',
+        description: 'Invalid Day Test',
+      });
+      expect(invalidDay.success).toBe(false);
+    });
+  });
 });
